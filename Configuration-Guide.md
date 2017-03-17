@@ -2,9 +2,28 @@ Prerequisite:
 
 - Ubuntu 16.04
 - Python 3.5.2
+  - virtualenv
+  - python3-pip 
+  - python3-dev
+- Nginx
 
+## Python Virtual Environment
 
-#
+Install `uwsgi`, `flask`, `Celery` inside venv:
+
+`pip3 install uwsgi flask Celery`
+
+## Modify Socket File Location (optional)
+
+In uWSGI configuration file (zimfarm.ini), you could modify value of `socket` to change socket file location.
+
+## Update & Register Systemd Unit File
+
+In `zimfarm.service`, update `Environment`, `WorkingDirectory`, `ExecStart` to the correct location.
+
+Move this file to `/etc/systemd/system/`
+
+Start service `sudo systemctl start zimfarm`
 
 ## Reference:
 

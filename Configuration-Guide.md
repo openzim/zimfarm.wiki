@@ -7,6 +7,8 @@ Prerequisite:
   - python3-dev
 - Nginx
 
+`sudo apt-get install python3-pip python3-dev nginx git`
+
 ## Python Virtual Environment
 
 Install `uwsgi`, `flask`, `Celery` inside venv:

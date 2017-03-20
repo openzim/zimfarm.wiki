@@ -11,9 +11,23 @@ Prerequisite:
 
 ## Python Virtual Environment
 
-Install `uwsgi`, `flask`, `Celery` inside venv:
+1. Install virtualenv using pip: 
+    
+    `sudo pip install virtualenv`
 
-`pip3 install uwsgi flask Celery`
+2. Create a virtualenv and activate it (you may use your own name instead of `venv`)
+    
+    `virtualenv venv`
+
+    `source venv/bin/activate`
+
+3. Install `uwsgi`, `flask`, `Celery` inside venv:
+
+   `pip3 install uwsgi flask Celery`
+
+## Clone zim farm repo
+
+`git clone https://github.com/kiwix/zimfarm.git`
 
 ## Modify Socket File Location (optional)
 

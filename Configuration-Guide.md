@@ -9,7 +9,7 @@ Prerequisite:
 
 `sudo apt-get install python3-pip python3-dev nginx git`
 
-## Python Virtual Environment
+### Python Virtual Environment
 
 1. Install virtualenv using pip: 
     
@@ -25,17 +25,17 @@ Prerequisite:
 
    `pip3 install uwsgi flask Celery`
 
-## Clone zim farm repo
+### Clone zim farm repo
 
 `git clone https://github.com/kiwix/zimfarm.git`
 
-# Setup flask
+## Setup flask
 
-## Modify Socket File Location (optional)
+### Modify Socket File Location (optional)
 
 In uWSGI configuration file (zimfarm.ini), you could modify value of `socket` to change socket file location.
 
-## Update & Register Systemd Unit File
+### Update & Register Systemd Unit File
 
 In `zimfarm.service`, update `Environment`, `WorkingDirectory`, `ExecStart` to the correct location.
 
@@ -44,13 +44,13 @@ Move this file to `/etc/systemd/system/`
 Start service using `sudo systemctl start zimfarm`
 or enable service using `sudo systemctl enable zimfarm` (so it auto-start on boot)
 
-# Setup RabbitMQ
+## Setup RabbitMQ
 
 `sudo apt-get install rabbitmq-server`
 
 The server is started as a daemon `rabbitmq ` [Ref](http://www.rabbitmq.com/install-debian.html#running-debian)
 
-## Reference:
+### Reference:
 
 [How To Serve Flask Applications with uWSGI and Nginx on Ubuntu 14.04](https://www.digitalocean.com/community/tutorials/how-to-serve-flask-applications-with-uwsgi-and-nginx-on-ubuntu-14-04)
 

@@ -29,6 +29,8 @@ Prerequisite:
 
 `git clone https://github.com/kiwix/zimfarm.git`
 
+# Setup flask
+
 ## Modify Socket File Location (optional)
 
 In uWSGI configuration file (zimfarm.ini), you could modify value of `socket` to change socket file location.
@@ -40,6 +42,10 @@ In `zimfarm.service`, update `Environment`, `WorkingDirectory`, `ExecStart` to t
 Move this file to `/etc/systemd/system/`
 
 Start service `sudo systemctl start zimfarm`
+
+# Setup RabbitMQ
+
+`sudo apt-get install rabbitmq-server`
 
 ## Reference:
 

@@ -41,11 +41,14 @@ In `zimfarm.service`, update `Environment`, `WorkingDirectory`, `ExecStart` to t
 
 Move this file to `/etc/systemd/system/`
 
-Start service `sudo systemctl start zimfarm`
+Start service using `sudo systemctl start zimfarm`
+or enable service using `sudo systemctl enable zimfarm` (so it auto-start on boot)
 
 # Setup RabbitMQ
 
 `sudo apt-get install rabbitmq-server`
+
+The server is started as a daemon `rabbitmq ` [ref](http://www.rabbitmq.com/install-debian.html#running-debian)
 
 ## Reference:
 

@@ -48,7 +48,7 @@ or enable service using `sudo systemctl enable zimfarm` (so it auto-start on boo
 
 `sudo apt-get install rabbitmq-server`
 
-The server is started as a daemon `rabbitmq ` [ref](http://www.rabbitmq.com/install-debian.html#running-debian)
+The server is started as a daemon `rabbitmq ` [Ref](http://www.rabbitmq.com/install-debian.html#running-debian)
 
 ## Reference:
 

@@ -50,7 +50,7 @@ or enable service using `sudo systemctl enable zimfarm` (so it auto-start on boo
 
 The server is started as a daemon `rabbitmq ` [Ref](http://www.rabbitmq.com/install-debian.html#running-debian)
 
-### Setup RabbitMQ
+### Setup RabbitMQ [ref](http://docs.celeryproject.org/en/latest/getting-started/brokers/rabbitmq.html#setting-up-rabbitmq)
 
 `sudo rabbitmqctl add_user zimfarm zimfarm_pass`
 

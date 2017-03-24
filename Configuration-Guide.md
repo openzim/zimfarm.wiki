@@ -50,6 +50,8 @@ or enable service using `sudo systemctl enable zimfarm` (so it auto-start on boo
 
 The server is started as a daemon `rabbitmq ` [Ref](http://www.rabbitmq.com/install-debian.html#running-debian)
 
+### Setup RabbitMQ
+
 ### Reference:
 
 [How To Serve Flask Applications with uWSGI and Nginx on Ubuntu 14.04](https://www.digitalocean.com/community/tutorials/how-to-serve-flask-applications-with-uwsgi-and-nginx-on-ubuntu-14-04)

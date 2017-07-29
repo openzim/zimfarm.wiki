@@ -1,3 +1,0 @@
-```
-GET /api/auth/login
-```

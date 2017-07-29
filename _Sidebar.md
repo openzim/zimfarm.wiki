@@ -1,5 +1,5 @@
 Backend API docs
 
-- Authentication
+- `Authentication`
 - User
 - Task

@@ -1,1 +1,1 @@
-`GET /api/auth/login`
+```GET /api/auth/login```

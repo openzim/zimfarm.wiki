@@ -1,5 +1,5 @@
 Backend API docs
 
-- `Authentication`
+- [Authentication](https://github.com/openzim/zimfarm/wiki/Authentication)
 - User
 - Task

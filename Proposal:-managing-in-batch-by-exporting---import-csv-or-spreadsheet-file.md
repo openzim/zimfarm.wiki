@@ -12,9 +12,46 @@ In my opinion, both of these solutions are not prefect. The zimfarm client appro
 ## Update beat with zimfarm client
 
 As a reminder, `beat` is the task execution plan. Suppose user want to update the schedule `wikipedia_en` to run every 4th day of the month, on 10:30am UTC. The command to execute would be:
+
 ```
 zimfarm schedules beat wikipedia_en type=crontab config="30 10 4 * *"
 ```
 
+The above command is not that bad, but still error prone. And it is not very clear what `30` and `4` means. 
 
-For example, if user need to update the task execution plan
+## Create new schedule
+
+A typical schedule document in mongo looks like this:
+
+```
+{
+    "_id" : ObjectId("5b29234de1833a002769ffef"),
+    "language" : "bm",
+    "task" : {
+        "name" : "mwoffliner",
+        "queue" : "offliner_small"
+    },
+    "offliner" : {
+        "name" : "mwoffliner",
+        "config" : {
+            "mwUrl" : "https://bm.wikipedia.org/",
+            "adminEmail" : "chris@kiwix.org"
+        }
+    },
+    "category" : "wikipedia",
+    "beat" : {
+        "type" : "crontab",
+        "config" : {
+            "minute" : "0",
+            "hour" : "1",
+            "day_of_week" : "*",
+            "day_of_month" : "1",
+            "month_of_year" : "*"
+        }
+    },
+    "name" : "wikipedia_bm",
+    "last_run" : ISODate("2019-01-02T20:26:00.034Z"),
+    "total_run" : 197,
+    "enabled" : true
+}
+```

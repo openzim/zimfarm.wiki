@@ -11,7 +11,10 @@ In my opinion, both of these solutions are not prefect. The zimfarm client appro
 
 ## Update beat with zimfarm client
 
-Beat is the task execution plan. Suppose user want to update the schedule `wikipedia_en` to run every 4th day of the month, on 10:30am UTC. The command to execute would be `zimfarm schedules beat wikipedia_en type=crontab config="30 10 4 * *"`
+As a reminder, `beat` is the task execution plan. Suppose user want to update the schedule `wikipedia_en` to run every 4th day of the month, on 10:30am UTC. The command to execute would be:
+```
+zimfarm schedules beat wikipedia_en type=crontab config="30 10 4 * *"
+```
 
 
 For example, if user need to update the task execution plan

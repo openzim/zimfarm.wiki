@@ -63,4 +63,13 @@ It is very very long. Imagine how it would become when user adds more configurat
 
 # How could we do better?
 
-I propose we batch create / update schedules by export / import csv or spreadsheet files. An example of such spreadsheet is here. We could adopt an open source spreadsheet software, like libreOffice
+I propose we batch create / update schedules by export / import csv or spreadsheet files. An example of such spreadsheet is [here](https://docs.google.com/spreadsheets/d/1WIMcWe8xmyDARI4_exRM2tfCldEnYApmBO_BtU7u8Xo/edit?usp=sharing). We could adopt an open source spreadsheet software, like libreOffice.
+
+The workflow of creating / deleting schedules will be:
+1. Login to `farm.openzim.org` website.
+2. Export current schedule as a spreadsheet
+3. Open the spreadsheet on user's computer
+  - create: add new rows to the end of the spreadsheet
+  - delete: delete rows 
+  - update: update fields
+4. Import the new spreadsheet to `farm.openzim.org`

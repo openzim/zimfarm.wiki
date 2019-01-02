@@ -21,14 +21,14 @@ The above command is not that bad, but still error prone. And it is not very cle
 
 ## Create new schedule
 
-A typical schedule document in mongo looks like this:
+When creating a new schedule, the following info need to be created:
 
 ```
 {
-    "_id" : ObjectId("5b29234de1833a002769ffef"),
     "language" : "bm",
     "task" : {
         "name" : "mwoffliner",
+        "tag": "latest",
         "queue" : "offliner_small"
     },
     "offliner" : {
@@ -50,8 +50,8 @@ A typical schedule document in mongo looks like this:
         }
     },
     "name" : "wikipedia_bm",
-    "last_run" : ISODate("2019-01-02T20:26:00.034Z"),
-    "total_run" : 197,
     "enabled" : true
 }
 ```
+
+In order to create the schedule with one command, we essentially need to flatten these info into one single line.

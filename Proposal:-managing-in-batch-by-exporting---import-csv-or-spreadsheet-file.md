@@ -60,3 +60,7 @@ zimfarm schedule create name="wikipedia_bm" language="bm" enabled="true" categor
 ```
 
 It is very very long. Imagine how it would become when user adds more configuration to the `offline.config` section.
+
+# How could we do better?
+
+I propose we batch create / update schedules by export / import csv or spreadsheet files. An example of such spreadsheet is here. We could adopt an open source spreadsheet software, like libreOffice

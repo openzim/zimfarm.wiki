@@ -35,7 +35,7 @@ When creating a new schedule, the following info need to be created:
         "tag": "latest",
         "config" : {
             "mwUrl" : "https://bm.wikipedia.org/",
-            "adminEmail" : "chris@kiwix.org"
+            "adminEmail" : "admin@kiwix.org"
         }
     },
     "category" : "wikipedia",

@@ -28,11 +28,11 @@ When creating a new schedule, the following info need to be created:
     "language" : "bm",
     "task" : {
         "name" : "mwoffliner",
-        "tag": "latest",
         "queue" : "offliner_small"
     },
     "offliner" : {
         "name" : "mwoffliner",
+        "tag": "latest",
         "config" : {
             "mwUrl" : "https://bm.wikipedia.org/",
             "adminEmail" : "chris@kiwix.org"

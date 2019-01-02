@@ -73,3 +73,5 @@ The workflow of creating / deleting schedules will be:
   - delete: delete rows 
   - update: update fields
 4. Import the new spreadsheet to `farm.openzim.org`
+
+There will be a web API accepting a spreadsheet file, parse it and update the system. Users do not have to write any commands or make any http requests themselves. 

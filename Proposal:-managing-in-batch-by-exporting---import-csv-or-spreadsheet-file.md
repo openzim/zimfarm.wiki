@@ -54,4 +54,7 @@ When creating a new schedule, the following info need to be created:
 }
 ```
 
-In order to create the schedule with one command, we essentially need to flatten these info into one single line.
+The command to create such schedule would be:
+```
+zimfarm schedule create name="wikipedia_bm" language="bm" enabled="true" category="wikipedia" offliner.name="mwoffliner" offliner.config.mwUrl="https://bm.wikipedia.org/" offliner.config.adminEmail="admin@kiwix.org" task.name="mwoffliner" task.tag ="latest" task.queue ="offliner_small" beat.type="crontab" beat.config="30 10 4 * *"
+```

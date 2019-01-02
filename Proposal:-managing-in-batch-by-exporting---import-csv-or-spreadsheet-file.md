@@ -56,7 +56,7 @@ When creating a new schedule, the following info need to be created:
 
 The command to create such schedule would be:
 ```
-zimfarm schedule create name="wikipedia_bm" language="bm" enabled="true" category="wikipedia" offliner.name="mwoffliner" offliner.config.mwUrl="https://bm.wikipedia.org/" offliner.config.adminEmail="admin@kiwix.org" task.name="mwoffliner" task.tag ="latest" task.queue ="offliner_small" beat.type="crontab" beat.config="30 10 4 * *"
+zimfarm schedule create name="wikipedia_bm" language="bm" enabled="true" category="wikipedia" offliner.name="mwoffliner" offliner.tag ="latest" offliner.config.mwUrl="https://bm.wikipedia.org/" offliner.config.adminEmail="admin@kiwix.org" task.name="mwoffliner" task.queue ="offliner_small" beat.type="crontab" beat.config="30 10 4 * *"
 ```
 
 It is very very long. Imagine how it would become when user adds more configuration to the `offline.config` section.

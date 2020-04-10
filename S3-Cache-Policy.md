@@ -25,7 +25,7 @@ The Cache is an [S3-compatible Cloud Object Store](https://aws.amazon.com/s3/). 
 * One bucket per scraper: `org-kiwix-mwoffliner`, `org-kiwix-youtube`, etc.
 * One additional bucket per scraper for development: `org-kiwix-dev-mwoffliner`, `org-kiwix-dev-youtube`, etc.
 * One account per developer under `developers` group.
-* 1+ set of credentials per individual developer (attached to its user).
+* One set of credentials per individual developer (attached to its user).
 * One `workers` group.
 * One single account for all zimfarm workers (`zimfarm-worker`) inside `workers` group ; with single set of credentials.
 * One `developer-worker` user account inside `workers` group (for testing to prod).
@@ -44,20 +44,21 @@ This could be documented on the scraper's repo and linked here.
 
 * **Don't use Root Account Key**.
 * **Don't use worker credentials**.
+* If you need to test on prod, ask for credentials from `developer-worker` user. We'll remove them once you're done.
 * If you don't have an account, contact [@kelson42](/kelson42).
 
 ## Policies
 
 | Entity | Value |
 | :--- | :--- |
-| Group `admin` | explicit allow `*` on `*` |
+| Group `admins` | explicit allow `*` on `*` |
 | Group `developers` | explicit allow RW for `org-kiwix-dev-*` |
 | Group `workers` | explicit allow RW for `org-kiwix-*` |
 | User `zimfarm-worker` | explicit deny from IPs not in list for `s3:*` on `s3::*` |
 
 No default policy on buckets. Buckets creators may allow public downloads (non-zimfarm use, ex: cardshop).
 
-### Group `admin`
+### Group `admins`
 
 ``` json
 {
@@ -84,7 +85,13 @@ No default policy on buckets. Buckets creators may allow public downloads (non-z
       "Sid": "DevelopersRWOnDevBuckets",
       "Effect": "Allow",
       "Action": "s3:*",
-      "Resource": "arn:aws:s3::org-kiwix-dev-*"
+      "Resource": "arn:aws:s3:::org-kiwix-dev-*"
+    },
+    {
+      "Sid": "DevelopersListOwnBuckets",
+      "Effect": "Allow",
+      "Action": "s3:ListAllMyBuckets",
+      "Resource": "arn:aws:s3:::"
     },
     {
       "Sid": "DevelopersIAMManagement",
@@ -106,11 +113,17 @@ No default policy on buckets. Buckets creators may allow public downloads (non-z
   "Version": "2012-10-17",
   "Statement": [
     {
+      "Sid": "WorkersListOwnBuckets",
+      "Effect": "Allow",
+      "Action": "s3:ListAllMyBuckets",
+      "Resource": "arn:aws:s3:::"
+    },
+    {
       "Sid": "WorkersRWOnProdBuckets",
       "Effect": "Allow",
       "Action": "s3:*",
       "Resource": "arn:aws:s3::org-kiwix-*"
-    },
+    }
   ]
 }
 ```

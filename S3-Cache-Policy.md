@@ -52,7 +52,7 @@ This could be documented on the scraper's repo and linked here.
 | Entity | Value |
 | :--- | :--- |
 | Group `admins` | explicit allow `*` on `*` |
-| Group `developers` | explicit allow RW for `org-kiwix-dev-*` |
+| Group `developers` | explicit allow RW for `org-kiwix-dev-*`, RO on `org-kiwix-*` |
 | Group `workers` | explicit allow RW for `org-kiwix-*` |
 | User `zimfarm-worker` | explicit deny from IPs not in list for `s3:*` on `s3::*` |
 
@@ -86,6 +86,12 @@ No default policy on buckets. Buckets creators may allow public downloads (non-z
       "Effect": "Allow",
       "Action": "s3:*",
       "Resource": "arn:aws:s3:::org-kiwix-dev-*"
+    },
+    {
+      "Sid": "DevelopersROOnProdBuckets",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::org-kiwix-*"
     },
     {
       "Sid": "DevelopersListOwnBuckets",

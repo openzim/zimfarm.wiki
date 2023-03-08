@@ -1,4 +1,4 @@
-# _To create a new recipe for mediawiki files_
+## To create a new recipe for mediawiki files
 **It’s recommended to clone an existing mwoffliner recipe.**
 
 * Create the recipe name as per the naming conventions [here](https://github.com/openzim/overview/wiki/Naming-Convention).

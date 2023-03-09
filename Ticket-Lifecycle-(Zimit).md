@@ -1,6 +1,7 @@
-## To create a new recipe for Zimit
+## **To create a new recipe for Zimit**
 
 **It’s better to clone an existing Zimit recipe. **
+
 _You can find previous Zimit recipes_ [here](https://farm.openzim.org/recipes?category=other)  _(Offliner column)_
 
 * Create the recipe name as per the naming instructions [here](https://github.com/openzim/overview/wiki/Naming-Convention).

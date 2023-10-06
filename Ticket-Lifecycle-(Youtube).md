@@ -50,20 +50,20 @@ Usage column explains if the flag should be set only in normal mode, only in pla
 | `Auto-play` | Both | Does the video starts automatically when opening it in the ZIM UI |
 | `ZIM filename` | Normal | Do not use in `Playlists mode`, use `Playlists ZIM filename`. <br/> Not mandatory, if not provided it will be automatically computed based on the `ZIM Name`. If set, this parameter **must** include the {period} placeholder which will be replaced by the current period at ZIM creation (e.g. `super_zim_eng_all_{period}.zim`).
 | `Playlists ZIM filename` | Playlists | Do not use in `Normal mode`, use `ZIM filename`. Not mandatory, if not provided it will be automatically computed based on the `Playlists Name` parameter. |
-| Language | Both | |
-| Locale | Both | |
-| Title | Normal | Do not use in `Playlists mode`, use `Playlists title`|
-| Playlists title | Playlists | Do not use in `Normal mode`, use `Title` |
-| Description | Normal | Do not use in `Playlists mode`, use `Playlists description` | 
-| Playlists description | Playlists | Do not use in `Normal mode`, use `Description` |
-| Content Creator | Both | |
-| ZIM Tags | Both | |
-| Metadata JSON | Both | Expert option, used only by developers when custom need arises. |
-| Profile Image | Both | Customize the profile image used in the ZIM UI |
-| Banner Image | Both | Customize the banner image used in the ZIM UI |
-| Main Color | Both | Customize the main color used in the ZIM UI |
-| Secondary Color | Both | Customize the secondary color used in the ZIM UI |
-| Debug | Both | |
+| `Language` | Both | |
+| `Locale` | Both | |
+| `Title` | Normal | Do not use in `Playlists mode`, use `Playlists title`|
+| `Playlists title` | Playlists | Do not use in `Normal mode`, use `Title` |
+| `Description` | Normal | Do not use in `Playlists mode`, use `Playlists description` | 
+| `Playlists description` | Playlists | Do not use in `Normal mode`, use `Description` |
+| `Content Creator` | Both | |
+| `ZIM Tags` | Both | |
+| `Metadata JSON` | Both | Expert option, used only by developers when custom need arises. |
+| `Profile Image` | Both | Customize the profile image used in the ZIM UI |
+| `Banner Image` | Both | Customize the banner image used in the ZIM UI |
+| `Main Color` | Both | Customize the main color used in the ZIM UI |
+| `Secondary Color` | Both | Customize the secondary color used in the ZIM UI |
+| `Debug` | Both | |
 
 ## To create a new recipe for youtube files
 
@@ -98,3 +98,16 @@ Usage column explains if the flag should be set only in normal mode, only in pla
 * If the file looks good and complete, go back to your recipe, In warehouse path space, change(/.hidden/.dev) to the proper category related to your file content (Wikipedia, Wikihow, … etc).
 * Click on Update offliner details and then click on Request again.
 * Finally, check the file in (https://library.kiwix.org/ ). If all is good, do not forget to go back to the initial ticket  (most likely at zim-requests) and put the link of the output file and close the ticket.
+
+## FAQ / FEE
+
+(Frequently Asked Question / Frequently Encountered Errors)
+
+### ERROR:Invalid channelId `xxx`: Not Found
+
+- Are you sure the ID you provided is not the one of a user? If it is a user, fix the `Type`. 
+- If you use the nice looking channel name, try to find the technical ID in the HTML page and use this value instead.
+
+### ERROR:Invalid user `xxx`: Not Found
+
+- Are you sure the ID you provided is not the one of a channel? If it is a channel, fix the `Type`. 

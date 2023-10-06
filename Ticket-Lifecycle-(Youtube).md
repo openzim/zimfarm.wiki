@@ -1,3 +1,46 @@
+Youtube scraper is creating a ZIM from:
+- one Youtube **channel**
+- one Youtube **user**
+- one or multiple Youtube **playlist(s)**
+
+The ZIM will contain the selected set of videos. 
+
+Since videos are consuming a lot of disk storage, it is wise to avoid creating a ZIM with too many videos which would be too big for ZIM end-users. This is typically a situation encountered when creating a ZIM from a proficient Youtube user or channel. It is preferable to split the Youtube user or channel content into multiple ZIMs, based on playlists which are usually available on proficient user or channel. Unfortunately, not all user or channel are providing playlists, or sometimes these playlists are incomplete or not up to date. 
+
+When archiving a user or channel, it is hence **very important** to decide if you create a single ZIM or if you create one ZIM per playlist of the Youtube user or channel.
+
+To help automating the creation of one ZIM per user or channel playlist, the scraper has two main types of operation, controlled by the `Playlists mode` flag:
+- normal mode, where all videos of a **single** user / channel / playlist are archived into a single ZIM
+- playlists mode, where **all** playlists of a **single** user / channel are archived into multiple ZIMs
+  - for instance, if you are archiving a user with 10 playlists, you will get 10 ZIMs, one per playlist
+  - if the user / channel creates a new playlist, the corresponding ZIM will automatically be created at next scraper execution
+  - moreover, with this mode you have only one Zimfarm recipe to maintain, all ZIMs are updated at the same time, and you avoid to overwhelm Zimfarm workers with too many tasks for a single user / channel ; but you cannot request update of a single ZIM, all of them will be updated at the same time
+
+Note that in any case, the scraper is not (yet?) capable to create multiple ZIMs based on playlists created and maintained by Zimfarm editors. The playlist has to be created and maintained by the Youtube user / channel.
+
+## Technical flags
+
+Some scrapers flags are purely technical configuration linked to the local Zimfarm deployment and should not be changed without a prior developer approval:
+
+| Flag name | Expected value |
+|----|----|
+| `API Key` | _this is a secret_ |
+| `Optimization Cache URL` | _this is a secret_ |
+| `Output folder` | /output |
+| `Temp folder` | /output |
+
+## Other parameters
+
+Usage column explains if the flag should be set only in normal mode, only in playlists mode, or for both modes.
+
+| Flag name | Usage | Comments |
+|----|----|----|
+| `Playlists mode` | Both | To select normal mode, the `Playlists mode` flag must be `Not set`. In this mode, you will create one ZIM with all videos of a given Youtube user, channel or playlist. <br/> To select the playlists mode, the `Playlists mode` flag must be `Enabled`. In this mode, you will create one ZIM per playlist of a given Youtube user or channel. |
+| `Type` | Both | In `Playlists mode`, the value must be either user or channel |
+| `Youtube ID(s)` | Both | If `Type` is set to `user` or `channel`, this flag holds a single ID of the user or channel. It could be either the displayed name (e.g. `Madrasa` without any leading `@`) or the technical ID. <br/> If `Type` is set to `playlist`, this flag may contains the ID of multiple playlists, separated by a comma. All videos of all selected playlists will be archived in a single ZIM file |
+| `ZIM Name` | Normal | Do not set it in `Playlists mode` |
+| `Playlists Name` | Playlists | Format use to build ZIM Name for each playlist / ZIM. <br/>It can be a static value like "Super Name" (meaning all ZIMs will share the same name, not recommended. <br/>It should use placeholders like "{creator_name} - {title}". For each ZIM, the placeholders will be replaced by their respective values for the current playlist.<br>E.g. if value is "{creator_name} - {title}", and the playlist has a title "Super playlist 1" and the creator name is "Bob", then the ZIM name will be "Super playlist 1 - Bob".<br/>You can use any combination of placeholders and raw text.<br/> Do not set it in `normal mode` |
+
 ## To create a new recipe for youtube files
 
 **It’s recommended to clone an existing Youtube recipe.**

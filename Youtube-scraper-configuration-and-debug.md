@@ -103,6 +103,6 @@ Usage column explains if the flag should be set only in Single mode, only in Pla
 - Are you sure the ID you provided is not the one of a user? If it is a user, fix the `Type`. 
 - If you use the nice looking channel name, try to find the technical ID in the HTML page and use this value instead.
 
-### ERROR:Invalid user `xxx`: Not Found
+### ERROR:Invalid username `xxx`: Not Found
 
 - Are you sure the ID you provided is not the one of a channel? If it is a channel, fix the `Type`. 

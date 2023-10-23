@@ -13,7 +13,7 @@ export BW_PASSWORD=xxxxxxxxxxxx
 ## Select a backup
 
 ```sh
-docker run -v /data/restore:/restore:rw -e BW_CLIENTID=$BW_CLIENTID -e BW_CLIENTSECRET=$BW_CLIENTSECRET -e BW_PASSWORD=$BW_PASSWORD ghcr.io/kiwix/borg-backup restore --name zimfarm-dispatcher-postgresdb --list
+docker run --rm -e BW_CLIENTID=$BW_CLIENTID -e BW_CLIENTSECRET=$BW_CLIENTSECRET -e BW_PASSWORD=$BW_PASSWORD ghcr.io/kiwix/borg-backup restore --name zimfarm-dispatcher-postgresdb --list
 ```
 
 `zimfarm-dispatcher-postgresdb` is the name of the Borgbase repository in which we archive the Zimfarm DB backups.

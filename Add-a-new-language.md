@@ -21,10 +21,10 @@ SET language_code = '<code>', language_name_en = '<name_en>', language_name_nati
 ```
 
 With:
-- <recipe_name>: the first recipe in this new language
-- <code>: ISO language code
-- <name_en>: display name for the UI
-- <name_native>: native display named, could be set to <name_en> if not known (it is not really used, at least for now)
+- &lt;recipe_name&gt;: the first recipe in this new language
+- &lt;code&gt;: ISO language code
+- &lt;name_en&gt;: display name for the UI
+- &lt;name_native&gt;: native display named, could be set to <name_en> if not known (it is not really used, at least for now)
 
 And you can check it afterwards with:
 ```sql

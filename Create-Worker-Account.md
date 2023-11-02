@@ -15,5 +15,5 @@ cat id_rsa.pub | cut -d " " -f 2 > zimfarm.pub
 
 - Upload the RSA Public key inside the [edit worker form](https://farm.openzim.org/users/<worker-username>/edit)
 - Request a small task ([`wikipedia_fr_test`](https://farm.openzim.org/recipes/wikipedia_fr_test) for instance) **on this worker**.
-- Ask contributor to follow [Setup](https://farm.openzim.org/recipes/wikipedia_fr_test) and assist them until that task is complete, ZIM is uploaded and can be downloaded.
+- Ask contributor to follow [Setup](https://github.com/openzim/zimfarm/blob/main/workers/README.md#setup) and assist them until that task is complete, ZIM is uploaded and can be downloaded.
 - Inform about new work in `#zimfarm` on Slack.
